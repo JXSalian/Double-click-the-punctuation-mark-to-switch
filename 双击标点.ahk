@@ -17,7 +17,7 @@ global AppName := "双击标点"
 global DeveloperName := "练家跃"
 global DeveloperEmail := "lianjiayue@j72y.onmicrosoft.com"
 global RegKey := "HKEY_CURRENT_USER\Software\DoubleTapPunctuation"
-global ConfigVersion := "4"
+global ConfigVersion := "5"
 global DoubleTapMs := 200
 global EnableShiftCombos := true
 global MappingsText := ""
@@ -198,7 +198,7 @@ DefaultMappings() {
     AddMap(rows, "$+[", "+[", "{", 1, 1, 1, "左花括号")
     AddMap(rows, "$+]", "+]", "}", 1, 1, 1, "右花括号")
     AddMap(rows, "$+\", "+\", "|", 1, 1, 1, "竖线")
-    AddMap(rows, "$+-", "+-", "-", 2, 1, 1, "中文破折号；通常是两个字符")
+    AddMap(rows, "$+-", "+-", "_", 2, 1, 1, "中文破折号；通常是两个字符，对应英文下划线")
     AddMap(rows, "$+=", "+=", "+", 1, 1, 1, "加号")
     AddMap(rows, "$+SC029", "+SC029", "~", 1, 1, 1, "波浪号")
     AddMap(rows, "$+1", "+1", "!", 1, 1, 1, "中文感叹号")
@@ -473,6 +473,7 @@ FirstRunText() {
 重要限制：
 程序不判断输入法状态，所以英文模式下快速输入 .. 会被折叠成一个 .
 程序不兼容输入法或编辑器的成对符号自动补全，请按需关闭相关自动补全功能。
+如果要在以管理员权限运行的应用里生效，请也以管理员身份运行本程序。
 
 可以在托盘图标右键菜单里打开配置、暂停功能、查看帮助或退出。
 
@@ -503,7 +504,8 @@ GetHelpText() {
 1. 英文模式下快速输入 .. 会被折叠成一个 .
 2. 如果输入法或编辑器开启了成对符号自动补全，例如自动补全 （），本程序不会专门兼容，可能留下另一半符号。
 3. 输入密码时建议暂停功能，避免双击误触影响输入结果。
-4. Shift+6 的中文省略号“……”和 Shift+- 的中文破折号“——”通常是两个字符，默认退格两次。
+4. Shift+6 的中文省略号“……”和 Shift+- 的中文破折号“——”通常是两个字符，默认退格两次。Shift+- 默认输出英文下划线“_”。
+5. 如果目标应用是以管理员权限运行的，本程序也需要以管理员身份运行，否则 Windows 会阻止低权限程序向高权限窗口发送输入。
 
 四、配置说明
 配置保存在当前用户注册表中：
